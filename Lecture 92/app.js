@@ -19,4 +19,7 @@ const data = [
 // console.log(data);
 // console.error("error");
 // console.warn("warning message");
-console.table(data)
+// console.table(data)
+console.count("hello");
+console.count("hello");
+console.log(globalThis === global);
