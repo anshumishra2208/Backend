@@ -1,0 +1,100 @@
+const fs = require("node:fs");
+const fsP = require("node:fs/promises");
+const { dirname } = require("node:path");
+
+
+const user = {
+    name : "shri",
+    age : 21,
+    gender : "female probably",
+    behaviour : "moody"
+}
+
+
+// fs.writeFileSync("hello.txt" , "hello this is a text file") // synchronous
+
+// fs.writeFile("hello.txt", "this is callback asynchronous", (err) => {
+//     if (err) {
+//         console.log(err);
+//     }
+// })    // asynchronous
+
+async function writeFile() {
+    try {
+        await fsP.writeFile("hello.txt" , "this is promise method")
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+// writeFile()
+
+async function readFile(params) {
+    try {
+        const data = await fsP.readFile("hello.txt" , "utf-8")
+        console.log(data);
+    } catch (error) {
+        
+    }
+}
+// readFile()
+
+async function writeJsonUser() {
+    try {
+        await fsP.writeFile("user.json" , JSON.stringify(user , null , 2))
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+// jsonUser()
+
+async function readJsonUser() {
+    try {
+       const data = await fsP.readFile("user.json" , "utf-8");
+       console.log(JSON.parse(data));
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+// readJsonUser()
+
+async function appendFile() {
+    try {
+        await fsP.appendFile("hello.txt" , "\nthis is appended file");
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+// appendFile()
+
+async function unlink(params) {
+    try {
+        await fsP.unlink("hello.txt");
+    } catch (error) {
+        
+    }
+}
+// unlink()
+
+async function makeFolder(params) {
+    try {
+        await fsP.mkdir("new folder");
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+// makeFolder()
+
+async function readFolder(params) {
+    try {
+       const data =  await fsP.readdir(".", {recursive : true});
+       console.log(data);
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+// readFolder()
+
+// console.log(__dirname)
+// console.log(__filename);
+
