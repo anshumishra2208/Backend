@@ -4,6 +4,8 @@ const { dirname } = require("node:path");
 const path = require("node:path");
 const os = require("node:os");
 
+const User = require("./new folder/user.js")
+
 const user = {
     name: "shri",
     age: 21,
@@ -137,3 +139,6 @@ async function OS(params) {
     }
 }
 // OS()
+
+User.password()
+User.username()
