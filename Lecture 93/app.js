@@ -1,13 +1,13 @@
 const fs = require("node:fs");
 const fsP = require("node:fs/promises");
 const { dirname } = require("node:path");
-
+const path = require("node:path")
 
 const user = {
-    name : "shri",
-    age : 21,
-    gender : "female probably",
-    behaviour : "moody"
+    name: "shri",
+    age: 21,
+    gender: "female probably",
+    behaviour: "moody"
 }
 
 
@@ -21,7 +21,7 @@ const user = {
 
 async function writeFile() {
     try {
-        await fsP.writeFile("hello.txt" , "this is promise method")
+        await fsP.writeFile("hello.txt", "this is promise method")
     } catch (error) {
         console.log(error.message);
     }
@@ -31,17 +31,17 @@ async function writeFile() {
 
 async function readFile(params) {
     try {
-        const data = await fsP.readFile("hello.txt" , "utf-8")
+        const data = await fsP.readFile("hello.txt", "utf-8")
         console.log(data);
     } catch (error) {
-        
+
     }
 }
 // readFile()
 
 async function writeJsonUser() {
     try {
-        await fsP.writeFile("user.json" , JSON.stringify(user , null , 2))
+        await fsP.writeFile("user.json", JSON.stringify(user, null, 2))
     } catch (error) {
         console.log(error.message);
     }
@@ -50,8 +50,8 @@ async function writeJsonUser() {
 
 async function readJsonUser() {
     try {
-       const data = await fsP.readFile("user.json" , "utf-8");
-       console.log(JSON.parse(data));
+        const data = await fsP.readFile("user.json", "utf-8");
+        console.log(JSON.parse(data));
     } catch (error) {
         console.log(error.message);
     }
@@ -60,7 +60,7 @@ async function readJsonUser() {
 
 async function appendFile() {
     try {
-        await fsP.appendFile("hello.txt" , "\nthis is appended file");
+        await fsP.appendFile("hello.txt", "\nthis is appended file");
     } catch (error) {
         console.log(error.message);
     }
@@ -71,7 +71,7 @@ async function unlink(params) {
     try {
         await fsP.unlink("hello.txt");
     } catch (error) {
-        
+
     }
 }
 // unlink()
@@ -87,8 +87,8 @@ async function makeFolder(params) {
 
 async function readFolder(params) {
     try {
-       const data =  await fsP.readdir(".", {recursive : true});
-       console.log(data);
+        const data = await fsP.readdir(".", { recursive: true });
+        console.log(data);
     } catch (error) {
         console.log(error.message);
     }
@@ -98,3 +98,24 @@ async function readFolder(params) {
 // console.log(__dirname)
 // console.log(__filename);
 
+// async function pathBase(params) {
+//     try {
+//         console.log(path.basename("new folder/file.js"));
+//         console.log(path.extname("./new folder/file.js"));
+//         console.log(path.isAbsolute("./user.json"));
+//         console.log(path.parse("./new folder"));
+//     } catch (error) {
+
+//     }
+// }
+// pathBase()
+
+async function pathJoin() {
+    try {
+        const data = await fsP.readFile(path.join("Lecture 93", "hello.txt"), "utf-8");
+        console.log(data);
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+pathJoin()
