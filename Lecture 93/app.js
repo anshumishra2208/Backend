@@ -1,7 +1,8 @@
 const fs = require("node:fs");
 const fsP = require("node:fs/promises");
 const { dirname } = require("node:path");
-const path = require("node:path")
+const path = require("node:path");
+const os = require("node:os");
 
 const user = {
     name: "shri",
@@ -98,16 +99,16 @@ async function readFolder(params) {
 // console.log(__dirname)
 // console.log(__filename);
 
-// async function pathBase(params) {
-//     try {
-//         console.log(path.basename("new folder/file.js"));
-//         console.log(path.extname("./new folder/file.js"));
-//         console.log(path.isAbsolute("./user.json"));
-//         console.log(path.parse("./new folder"));
-//     } catch (error) {
+async function pathBase(params) {
+    try {
+        console.log(path.basename("new folder/file.js"));
+        console.log(path.extname("./new folder/file.js"));
+        console.log(path.isAbsolute("./user.json"));
+        console.log(path.parse("./new folder"));
+    } catch (error) {
 
-//     }
-// }
+    }
+}
 // pathBase()
 
 async function pathJoin() {
@@ -118,4 +119,21 @@ async function pathJoin() {
         console.log(error.message);
     }
 }
-pathJoin()
+// pathJoin()
+
+async function OS(params) {
+    try {
+        console.log(os.arch());
+        console.log(os.availableParallelism());
+        console.log(os.cpus());
+        console.log(os.machine());
+        console.log(os.uptime());
+        console.log(os.platform());
+        console.log(os.totalmem());
+        console.log(os.freemem());
+        console.log(os.release());
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+// OS()
