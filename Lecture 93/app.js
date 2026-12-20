@@ -140,5 +140,5 @@ async function OS(params) {
 }
 // OS()
 
-User.password()
-User.username()
+// User.password()
+// User.username()
