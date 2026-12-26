@@ -9,6 +9,6 @@ server.get("/",(req,res)=>{
     res.json({name : "anshu", age : 20, gender : "male"})
 })
 
-server.listen(8000,()=>{
-    console.log("server is ready to listen incoming calls...");
-})
+// server.listen(8000,()=>{
+//     console.log("server is ready to listen incoming calls...");
+// })
