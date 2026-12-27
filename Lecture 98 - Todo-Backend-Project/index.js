@@ -47,7 +47,7 @@ app.post("/todos", async (req, res) => {
     }
 
     let newTodo = {
-        id : crypto.randomUUID(),
+        id: crypto.randomUUID(),
         title,
         description,
         isCompleted
@@ -56,11 +56,21 @@ app.post("/todos", async (req, res) => {
     let todos = await getTodos();
     todos.push(newTodo);
 
-    await fs.writeFile("todos.json",JSON.stringify(todos,null,2))
+    await fs.writeFile("todos.json", JSON.stringify(todos, null, 2))
     res.status(201).json({
+        success: true,
+        message: "Todo added succesfully 🥳",
+        data: newTodo
+    })
+})
+
+app.get("/todos", async (req,res)=>{
+    
+    const todos = await getTodos();
+    res.status(200).json({
         success : true,
-        message : "Todo added succesfully 🥳",
-        data : newTodo
+        message : "Todos fetched successfully",
+        data : todos
     })
 })
 
