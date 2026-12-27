@@ -27,6 +27,7 @@ async function getTodos(params) {
     return data;
 }
 
+// create todo
 app.post("/todos", async (req, res) => {
 
     const { title, description, isCompleted } = req.body || {};
@@ -64,16 +65,55 @@ app.post("/todos", async (req, res) => {
     })
 })
 
-app.get("/todos", async (req,res)=>{
-    
+// get all todos
+app.get("/todos", async (req, res) => {
+
     const todos = await getTodos();
-    res.status(200).json({
-        success : true,
-        message : "Todos fetched successfully",
-        data : todos
+    if (todos.length) {
+        res.status(200).json({
+            success: true,
+            message: "Todos fetched successfully",
+            data: todos
+        })
+        return
+    }
+    res.status(404).json({
+        success: false,
+        message: "Todo Does not exist",
+        data: todos
     })
 })
 
+
+app.get("/todos/:id", async (req, res) => {
+    const { id } = req.params;
+    if (!id) {
+        return res.status(401).json({
+            success: false,
+            message: "Id is required"
+        })
+    }
+
+    const todos = await getTodos();
+
+    const todo = todos.find(t => t.id === id)
+
+    if(!todo){
+        return res.status(404).json({
+            success : false,
+            message : "todo does not exist for the given id"
+        })
+    }
+
+    res.status(200).json({
+        success : true,
+        message : "Todo fetched successfully",
+        data : todo
+    })
+
+
+
+})
 app.listen(PORT, () => {
     console.log("server is running on port no", PORT);
 })
