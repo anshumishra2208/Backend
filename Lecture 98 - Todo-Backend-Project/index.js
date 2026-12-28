@@ -1,14 +1,18 @@
 import express from "express"
 import fs from "node:fs/promises"
 import crypto from "node:crypto"
+import cors from "cors"
 
 
 const PORT = 8000
 const app = express();
 app.use(express.json())
+app.use(cors())
 
 app.get("/", (req, res) => {
-    res.send("this is home page2")
+    console.log("hi");
+
+    res.send("this is home page")
 })
 
 
@@ -68,7 +72,6 @@ app.post("/todos", async (req, res) => {
 
 // get all todos
 app.get("/todos", async (req, res) => {
-
     const todos = await getTodos();
     if (todos.length) {
         res.status(200).json({
@@ -192,6 +195,8 @@ app.delete("/todos/:id", async (req,res)=>{
         deletedTodo : todo
     })
 })
+
+
 app.listen(PORT, () => {
     console.log("server is running on port no", PORT);
 })
